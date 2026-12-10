@@ -356,7 +356,7 @@ window.supabase={createClient:(base,key)=>{
 <div class="row"><h3>حساب‌های متصل</h3><button class="outline action" id="mall-link-refresh">تازه‌سازی</button></div>
 <div id="mall-links-list"></div>
 </div></section>
-<section id="view-accounts" class="hide"><div id="accountsAdmin">
+<section id="view-accounts" class="hide"><div id="accountsAdmin"><div id="rvKioskProvisionCard" class="card hide"><h2>ساخت حساب اختصاصی QR کیوسک</h2><p class="muted">فقط مالک می‌تواند با شماره موبایل، بدون ایمیل واقعی یا پیامک، حساب محدود به QR بسازد. رمز را در همین صفحه وارد کنید.</p><form id="rvKioskProvisionForm"><div class="field"><label for="rvKioskPhone">شماره موبایل</label><input id="rvKioskPhone" type="tel" inputmode="tel" dir="ltr" placeholder="09xxxxxxxxx" required></div><div class="field"><label for="rvKioskPassword">رمز اختصاصی (حداقل ۱۲ کاراکتر، شامل حروف انگلیسی و عدد)</label><input id="rvKioskPassword" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></div><button id="rvKioskCreate" type="submit" class="block">ساخت و فعال‌سازی دستگاه QR</button><p id="rvKioskProvisionStatus" role="status" class="muted"></p></form></div>
 <div class="card"><h2>حساب‌های اختصاصی کارکنان</h2><p class="muted">ایجاد حساب جدید با شناسه داخلی و رمز قوی در Authentication → Users پروژه RV-CONTROL انجام می‌شود. حساب باید تأییدشده باشد؛ سپس مالک در همین صفحه دسترسی را تخصیص می‌دهد. شماره موبایل در این شیوه با پیامک راستی‌آزمایی نمی‌شود.</p>
 <p class="muted mini">قالب شناسه داخلی برای شماره ایران: rv-989xxxxxxxxx@example.com ؛ هیچ رمز عبوری در GitHub ذخیره نمی‌شود.</p>
 <button id="refreshAccounts" class="outline block">دریافت حساب‌ها</button><p id="accountMsg" class="muted"></p><div id="accountList"></div></div>
@@ -392,6 +392,24 @@ async function begin(){
  if(!window.supabase){el("loading").textContent="اتصال کتابخانه امنیتی برقرار نشد. اینترنت یا فیلتر CDN را بررسی کنید.";return;}
  db=window.supabase.createClient(PROJECT,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  el("loginBtn").onclick=()=>auth(false);el("signupBtn").onclick=()=>auth(true);
+ el("rvKioskProvisionForm").onsubmit=async ev=>{
+  ev.preventDefault();if(role!=="owner")return;
+  const normalized=normalizePhone(el("rvKioskPhone").value);
+  const pw=el("rvKioskPassword").value;
+  const status=el("rvKioskProvisionStatus"),btn=el("rvKioskCreate");
+  if(!normalized||!/^\+989\d{9}$/.test(normalized)||pw.length<12||pw.length>72||!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw)){status.textContent="شماره یا رمز معتبر نیست.";return;}
+  if(!confirm("حساب اختصاصی دستگاه QR برای این شماره ایجاد شود؟"))return;
+  btn.disabled=true;status.textContent="در حال ثبت...";
+  try{
+   const fresh=await db.auth.getSession();const token=fresh.data.session?.access_token;
+   if(!token)throw Error("session");
+   const response=await fetch(PROJECT+"/functions/v1/rv-kiosk-provision",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+token},body:JSON.stringify({phone:"0"+normalized.slice(3),password:pw})});
+   const data=await response.json();
+   if(response.ok&&data.ok===true){el("rvKioskPassword").value="";status.textContent="حساب QR فعال شد؛ روی دستگاه با شماره و همین رمز وارد شوید.";}
+   else{const messages={account_already_exists:"این شماره قبلاً حساب دارد؛ هیچ حسابی تغییر نکرد.",owner_required:"فقط حساب مالک مجاز است.",invalid_phone_or_password:"شماره یا رمز معتبر نیست.",account_creation_failed:"ساخت حساب در سرویس ورود ناموفق بود.",role_assignment_failed:"تخصیص نقش ناموفق بود؛ حساب جدید حذف شد.",manual_cleanup_required:"خطای تخصیص نقش؛ بررسی مدیر لازم است."};status.textContent=messages[data.error]||"درخواست انجام نشد؛ ورود مالک و اتصال اینترنت را بررسی کنید.";}
+  }catch(_){status.textContent="ارتباط با سرویس ساخت حساب برقرار نشد.";}
+  finally{btn.disabled=false;el("rvKioskPassword").value="";}
+ };
  el("phoneMode").onclick=()=>setLoginMode("phone");el("emailMode").onclick=()=>setLoginMode("email");
  el("logout").onclick=logout;el("pendingLogout").onclick=logout;
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>nav(b.dataset.tab));
@@ -490,6 +508,7 @@ async function prepare(){
   el("nav-finance").classList.toggle("hide",!["owner","executive","manager","accountant","auditor"].includes(role));
   el("nav-inventory").classList.toggle("hide",!["owner","executive","manager","stock","procurement","chef","accountant","auditor"].includes(role));
   el("nav-accounts").classList.toggle("hide",role!=="owner");
+  el("rvKioskProvisionCard").classList.toggle("hide",role!=="owner");
   window.RVCTRLModules?.onRole?.(role);
   el("nav-my-payroll").classList.toggle("hide",employeePayrollRole!=="mall_employee");
   if(!role){
@@ -503,7 +522,7 @@ async function prepare(){
   else nav(["owner","executive","manager","auditor"].includes(role)?"dashboard":role==="kiosk"?"kiosk":"attendance");
  }catch(e){show("pending");}
 }
-async function logout(){await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
+async function logout(){el("rvKioskPassword").value="";el("rvKioskPhone").value="";el("rvKioskProvisionStatus").textContent="";el("rvKioskProvisionCard").classList.add("hide");await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
 function nav(next){
  if(next==="my-payroll"&&employeePayrollRole!=="mall_employee")return;
  if(next==="performance"&&!window.MallPerformance?.enabled?.())return;
