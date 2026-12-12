@@ -98,6 +98,9 @@ window.supabase={createClient:(base,key)=>{
 <div class="tabs">
 <button data-tab="dashboard" id="nav-dashboard">مالک</button>
 <button data-tab="presence" id="nav-presence">تأیید حضور</button>
+<button data-tab="employee-profile" id="nav-employee-profile" class="hide">پروفایل من</button>
+<button data-tab="employee-duties" id="nav-employee-duties" class="hide">شرح وظایف من</button>
+<button data-tab="employee-supervisor" id="nav-employee-supervisor" class="hide">مدیر مستقیم من</button>
 <button data-tab="attendance" id="nav-attendance">حضور</button>
 <button data-tab="kiosk" id="nav-kiosk">QR شیفت</button>
 <button data-tab="requests" id="nav-requests">کالا</button>
@@ -127,6 +130,9 @@ window.supabase={createClient:(base,key)=>{
 <p class="muted mini">این فهرست، ساختار اعلام‌شده مدیریت است؛ سطح دسترسی واقعی هر حساب در «حساب‌ها» کنترل می‌شود.</p>
 </div></section>
 <section id="view-presence" class="hide"><div class="card"><h2>کنترل و تأیید حضور کارکنان</h2><p class="muted">وضعیت کارکنان فقط از QR زمان‌دار همان شیفت و تأیید مدیر مجاز مشخص می‌شود. «ثبت نشده» به معنای غیبت قطعی نیست.</p><div id="presence-day" class="info">شیفت جاری</div><div class="grid"><div class="stat"><span class="muted">ورود ثبت‌شده</span><b id="presence-in">—</b></div><div class="stat"><span class="muted">خروج ثبت‌شده</span><b id="presence-out">—</b></div><div class="stat"><span class="muted">بدون اسکن امروز</span><b id="presence-none">—</b></div><div class="stat"><span class="muted">تأیید مدیریت</span><b id="presence-reviewed">—</b></div></div><button class="outline block" id="refreshPresence">به‌روزرسانی فهرست</button></div><div class="card"><h2>وضعیت نفر به نفر ـ شامل رانر، ویتر و کارکنان</h2><div id="presence-list" class="muted">فهرست در حال بارگذاری است.</div></div></section>
+<section id="view-employee-profile" class="hide"><div class="card"><h2>پروفایل شخصی من</h2><div id="employee-profile-content" class="muted"></div></div></section>
+<section id="view-employee-duties" class="hide"><div class="card"><h2>شرح وظایف من</h2><div id="employee-duties-content" style="white-space:pre-wrap;line-height:2"></div></div></section>
+<section id="view-employee-supervisor" class="hide"><div class="card"><h2>مدیر مستقیم من</h2><div id="employee-supervisor-content" style="white-space:pre-wrap;line-height:2"></div></div></section>
 <section id="view-attendance" class="hide"><div class="card"><h2>حضور و غیاب QR</h2><p class="muted">با دوربین گوشی، QR زمان‌دار نصب‌شده در محل را اسکن کنید. کد فقط ۷۵ ثانیه اعتبار دارد.</p><div id="scanNotice" class="info">ابتدا با گوشی خود وارد حساب شوید و سپس QR دستگاه محل کار را اسکن کنید.</div><button id="scanButton" class="block" disabled>ثبت ورود یا خروج از QR</button><p id="scanResult" class="muted"></p></div></section>
 <section id="view-kiosk" class="hide"><div class="card"><h2>QR زمان‌دار حضور و غیاب</h2><p class="muted">این صفحه باید روی تبلت یا گوشی ثابتِ محل کار باز باشد. کارکنان با گوشی شخصی و حساب اختصاصی، QR را اسکن می‌کنند.</p><button id="newQR" class="block">ساخت کد جدید</button><div id="qrBox" class="qr-holder"><span style="color:#17382b">برای شروع دکمه بالا را بزنید</span></div><div id="qrExpiry" class="info"></div><p class="muted mini">QR ثابت یا عکس قدیمی پذیرفته نمی‌شود. این روش نیاز به ثبت GPS یا تصویر چهره ندارد.</p></div></section>
 <section id="view-requests" class="hide"><div class="card"><h2>درخواست کالا</h2><div class="field"><label>نام کالا</label><input id="item" maxlength="160" placeholder="مثلاً فیله مرغ"></div><div class="input-row"><div class="field"><label>مقدار</label><input id="qty" type="number" step="0.01" min="0.01" placeholder="۱۲"></div><div class="field"><label>واحد</label><select id="unit"><option>کیلوگرم</option><option>عدد</option><option>بسته</option><option>لیتر</option><option>کارتن</option></select></div></div><div class="field"><label>بخش</label><select id="department"><option>آشپزخانه</option><option>بار</option><option>VIP</option><option>سالن</option><option>خدمات</option></select></div><div class="field"><label>توضیحات</label><textarea id="note" rows="2" maxlength="600" placeholder="مشخصات و ضرورت کالا"></textarea></div><button id="makeRequest" class="block">ارسال درخواست</button></div><div class="card"><h2>گردش درخواست‌ها</h2><p class="muted mini">درخواست ← کنترل انبار ← تأیید مدیر ← خرید ← تحویل ← ثبت مالی ← حسابرسی</p><div id="requestList" style="margin-top:12px"></div></div></section>
@@ -473,9 +479,38 @@ async function auth(signup){
  }catch(e){authMessage("ورود ناموفق: "+e.message+(loginMode==="phone"?" حساب باید قبلاً در RV CONTROL با شناسه داخلی آن شماره ساخته شده باشد.":"") ,true);}
  finally{el("loginBtn").disabled=false;el("signupBtn").disabled=false;}
 }
+const employeeTabs=["employee-profile","employee-duties","employee-supervisor","attendance"];
+async function loadEmployeeProfile(){
+ const nodes=["employee-profile-content","employee-duties-content","employee-supervisor-content"];
+ nodes.forEach(id=>el(id).textContent="در حال دریافت اطلاعات شخصی...");
+ try{
+  const d=await rpc("rvctl_hr_board");
+  if(role!=="staff")return;
+  const p=d?.people?.find(x=>x.unit==="RV"&&x.is_self===true);
+  if(!p)throw Error("پرونده پرسنلی به حساب متصل نشده است.");
+  el("userName").textContent=p.full_name;
+  el("roleText").textContent=p.position+" · "+p.department;
+  el("employee-profile-content").textContent="نام: "+p.full_name+" | سمت: "+p.position+" | بخش: "+p.department;
+  el("employee-duties-content").textContent=p.confirmed&&p.duties?p.duties:"شرح وظایف هنوز توسط مالک تأیید نشده است.";
+  el("employee-supervisor-content").textContent=p.confirmed&&p.supervisor_name?"مدیر مستقیم: "+p.supervisor_name:"مدیر مستقیم هنوز توسط مالک تأیید نشده است.";
+ }catch(e){if(role==="staff")nodes.forEach(id=>el(id).textContent="اطلاعات در دسترس نیست؛ با مدیریت هماهنگ کنید.");}
+}
 async function prepare(){
  try{
   role=await rpc("rvctl_current_role");
+  if(role==="staff"){
+   employeePayrollRole=null;qrToken=null;
+   el("userName").textContent="کارمند";el("roleText").textContent="دسترسی شخصی";
+   document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("hide",!employeeTabs.includes(b.dataset.tab)));
+   show("app");
+   const hash=location.hash;
+   el("scanButton").disabled=true;el("scanResult").textContent="";
+   el("scanNotice").textContent="QR دستگاه محل کار را با دوربین گوشی اسکن کنید.";
+   if(hash.startsWith("#scan=")){qrToken=hash.slice(6);nav("attendance");el("scanNotice").textContent="QR اسکن شد. برای ثبت ورود یا خروج دکمه زیر را بزنید.";el("scanButton").disabled=false;}
+   else nav("employee-profile");
+   await loadEmployeeProfile();return;
+  }
+  employeeTabs.filter(t=>t!=="attendance").forEach(t=>{el("nav-"+t).classList.add("hide");el("view-"+t).classList.add("hide");});
   await window.MallPayroll?.authorize?.();
   employeePayrollRole=null;
   try{employeePayrollRole=await rpc("rvmall_payroll_employee_role");}catch(_){}
@@ -522,8 +557,17 @@ async function prepare(){
   else nav(["owner","executive","manager","auditor"].includes(role)?"dashboard":role==="kiosk"?"kiosk":"attendance");
  }catch(e){show("pending");}
 }
-async function logout(){el("rvKioskPassword").value="";el("rvKioskPhone").value="";el("rvKioskProvisionStatus").textContent="";el("rvKioskProvisionCard").classList.add("hide");await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
+async function logout(){["employee-profile-content","employee-duties-content","employee-supervisor-content"].forEach(id=>el(id).textContent="");el("rvKioskPassword").value="";el("rvKioskPhone").value="";el("rvKioskProvisionStatus").textContent="";el("rvKioskProvisionCard").classList.add("hide");await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
 function nav(next){
+ if(role==="staff"){
+  if(!employeeTabs.includes(next))return;
+  tab=next;el("flash").classList.add("hide");
+  document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("hide",!employeeTabs.includes(b.dataset.tab));b.classList.toggle("active",b.dataset.tab===next);});
+  document.querySelectorAll("#app section[id^=\"view-\"]").forEach(v=>v.classList.toggle("hide",v.id!=="view-"+next));
+  return;
+ }
+ if(next.startsWith("employee-"))return;
+ employeeTabs.filter(t=>t!=="attendance").forEach(t=>el("view-"+t).classList.add("hide"));
  if(next==="my-payroll"&&employeePayrollRole!=="mall_employee")return;
  if(next==="performance"&&!window.MallPerformance?.enabled?.())return;
  if(next==="hr"&&!window.HRControl?.enabled?.())return;
@@ -650,6 +694,7 @@ async function scanQR(){
  finally{el("scanButton").disabled=false;}
 }
 async function createRequest(){
+ if(role==="staff"){msg("این دسترسی برای حساب کارمند فعال نیست.",true);return;}
  const item=el("item").value.trim(),qty=Number(el("qty").value),unit=el("unit").value,dep=el("department").value,note=el("note").value.trim();
  if(item.length<2||!(qty>0)){msg("نام کالا و مقدار معتبر وارد کن.",true);return;}
  el("makeRequest").disabled=true;
