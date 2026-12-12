@@ -12,6 +12,14 @@ function setup(){
  E("private-filter").addEventListener("input",renderList);
  E("private-list").addEventListener("click",e=>{const b=e.target.closest("[data-private-key]");if(b)open(b.dataset.privateKey);});
  E("private-send").addEventListener("click",send);
+ E("private-thread").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-remove-private]");if(!b||!selected||selected.unit!=="RV"||api().role()!=="owner"||!/^\d+$/.test(b.dataset.removePrivate))return;
+  if(!confirm("پیام از گفت‌وگو برای همه حذف شود؟ سابقه محرمانه برای حسابرسی باقی می‌ماند."))return;
+  b.disabled=true;const chosen=key(selected);
+  try{await api().rpc("rvctl_remove_message_v1",{p_source:"private",p_id:b.dataset.removePrivate});if(selected&&key(selected)===chosen){await refreshThread();note("پیام حذف شد.");}}
+  catch(err){if(selected&&key(selected)===chosen)note("حذف پیام انجام نشد: "+String(err?.message||"خطا"),true);}
+  finally{b.disabled=false;}
+ });
  E("private-sheba-save").addEventListener("click",saveSheba);
  E("private-sheba-verify").addEventListener("click",()=>reviewSheba("verified"));
  E("private-sheba-reject").addEventListener("click",()=>reviewSheba("rejected"));
@@ -99,7 +107,7 @@ async function refreshThread(quiet=false){
    const who=m.sender_role==="owner"?"مالک":selected.name;
    const date=new Date(m.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"});
    return '<div style="margin:7px 0;padding:10px;border-radius:12px;border:1px solid var(--line);'+(mine?"background:#235038":"background:#0e291f")+'">'+
-    '<div class="mini muted">'+S(who)+' · '+S(date)+'</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+S(m.body)+'</p></div>';
+    '<div class="mini muted">'+S(who)+' · '+S(date)+'</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+S(m.body)+'</p>'+(selected.unit==="RV"&&api().role()==="owner"?'<button type="button" class="outline action danger" data-remove-private="'+S(m.id)+'">حذف پیام</button>':'')+'</div>';
   }).join("")||'<p class="muted">هنوز پیامی وجود ندارد. گفت‌وگو را شروع کنید.</p>';
  }catch(e){if(!quiet)note("دریافت پیام‌ها انجام نشد: "+String(e?.message||"خطا"),true);}
 }
