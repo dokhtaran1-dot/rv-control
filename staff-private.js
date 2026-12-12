@@ -13,10 +13,13 @@ function setup(){
  E("private-list").addEventListener("click",e=>{const b=e.target.closest("[data-private-key]");if(b)open(b.dataset.privateKey);});
  E("private-send").addEventListener("click",send);
  E("private-thread").addEventListener("click",async e=>{
-  const b=e.target.closest("[data-remove-private]");if(!b||!selected||selected.unit!=="RV"||api().role()!=="owner"||!/^\d+$/.test(b.dataset.removePrivate))return;
-  if(!confirm("پیام از گفت‌وگو برای همه حذف شود؟ سابقه محرمانه برای حسابرسی باقی می‌ماند."))return;
+  const b=e.target.closest("[data-remove-private-mode]");if(!b||!selected||selected.unit!=="RV")return;
+  const mode=b.dataset.removePrivateMode,id=b.dataset.removePrivate;
+  if(!["self","all","thread"].includes(mode)||mode==="thread"&&!isOwner(selected)||mode!=="thread"&&!/^\d+$/.test(id))return;
+  const prompts={self:"پیام فقط برای شما پنهان شود؟",all:"این پیام برای همه حذف شود؟ سابقه محرمانه حسابرسی باقی می‌ماند.",thread:"تمام پیام‌های این گفتگو برای همه حذف شوند؟ سابقه محرمانه حسابرسی باقی می‌ماند."};
+  if(!confirm(prompts[mode]))return;
   b.disabled=true;const chosen=key(selected);
-  try{await api().rpc("rvctl_remove_message_v1",{p_source:"private",p_id:b.dataset.removePrivate});if(selected&&key(selected)===chosen){await refreshThread();note("پیام حذف شد.");}}
+  try{await api().rpc("rvctl_remove_message_v2",{p_source:"private",p_mode:mode,p_id:id||null,p_thread:mode==="thread"?selected.person_id:null});if(selected&&key(selected)===chosen){await refreshThread();note("عملیات انجام شد.");}}
   catch(err){if(selected&&key(selected)===chosen)note("حذف پیام انجام نشد: "+String(err?.message||"خطا"),true);}
   finally{b.disabled=false;}
  });
@@ -107,8 +110,9 @@ async function refreshThread(quiet=false){
    const who=m.sender_role==="owner"?"مالک":selected.name;
    const date=new Date(m.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"});
    return '<div style="margin:7px 0;padding:10px;border-radius:12px;border:1px solid var(--line);'+(mine?"background:#235038":"background:#0e291f")+'">'+
-    '<div class="mini muted">'+S(who)+' · '+S(date)+'</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+S(m.body)+'</p>'+(selected.unit==="RV"&&api().role()==="owner"?'<button type="button" class="outline action danger" data-remove-private="'+S(m.id)+'">حذف پیام</button>':'')+'</div>';
+    '<div class="mini muted">'+S(who)+' · '+S(date)+'</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+S(m.body)+'</p>'+(selected.unit==="RV"?'<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button type="button" class="outline action" data-remove-private-mode="self" data-remove-private="'+S(m.id)+'">حذف برای خودم</button>'+((isOwner(selected)||m.can_remove_all===true)?'<button type="button" class="outline action danger" data-remove-private-mode="all" data-remove-private="'+S(m.id)+'">حذف برای همه</button>':'')+'</div>':'')+'</div>';
   }).join("")||'<p class="muted">هنوز پیامی وجود ندارد. گفت‌وگو را شروع کنید.</p>';
+  if(selected.unit==="RV"&&isOwner(selected)&&lastThread.length)E("private-thread").insertAdjacentHTML("afterbegin",'<button type="button" class="outline action danger" data-remove-private-mode="thread">حذف کل گفتگو</button>');
  }catch(e){if(!quiet)note("دریافت پیام‌ها انجام نشد: "+String(e?.message||"خطا"),true);}
 }
 async function send(){
