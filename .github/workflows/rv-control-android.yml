@@ -1,0 +1,20 @@
+name: Build RV Control Android
+on:
+  push:
+    branches: [rv-control-android-2027]
+    paths: ['android-rv/**', '.github/workflows/rv-control-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify signed test APK
+        run: bash android-rv/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RV-Control-2027-APK
+          path: dist/RV-Control-2027.apk
+          retention-days: 7
