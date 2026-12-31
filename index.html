@@ -126,7 +126,7 @@ window.supabase={createClient:(base,key)=>{
 <header class="head"><div class="brand"><div class="mark">RV</div><div><div class="eng">RV CONTROL</div><div class="tiny">LE ROYAL VILLAGE CAFÉ · STAFF MANAGEMENT</div></div></div><div class="subtitle">مدیریت رویال ویلیج</div></header>
 <main class="wrap">
 <div id="loading" class="card muted">در حال اتصال امن به سامانه…</div>
-<section id="auth" class="hide"><div class="card" style="max-width:450px;margin:25px auto"><h2>ورود به رویال ویلیج</h2><div class="input-row" style="margin-top:12px"><button id="phoneMode" class="block">موبایل و رمز</button><button id="emailMode" class="outline block">ایمیل / ثبت‌نام کارمند</button></div><div id="phoneField" class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789 یا +994..." dir="ltr"></div><div id="emailField" class="field hide"><label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr"></div><div class="field"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" dir="ltr"></div><button id="loginBtn" class="block">ورود</button><button id="signupBtn" class="outline block hide">ثبت‌نام کارمند با ایمیل واقعی</button><div id="authMsg" class="info hide"></div><details id="authHelpBox"><summary>راهنمای ورود</summary><p class="muted mini" id="authHelp">ورود با شماره به‌عنوان شناسه و رمز عبور است؛ پیامک و تأیید مالکیت شماره ندارد. حساب باید قبلاً توسط مدیر ساخته شده باشد؛ ثبت‌نام به‌تنهایی دسترسی نمی‌دهد.</p></details></div></section>
+<section id="auth" class="hide"><div class="card" style="max-width:450px;margin:25px auto"><h2>ورود به رویال ویلیج</h2><div class="input-row" style="margin-top:12px"><button id="emailMode" class="block">ایمیل و رمز</button><button id="phoneMode" class="outline block">موبایل کارکنان</button></div><div id="phoneField" class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789 یا +994..." dir="ltr"></div><div id="emailField" class="field hide"><label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr"></div><div class="field"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" dir="ltr"></div><button id="loginBtn" class="block">ورود</button><button id="signupBtn" class="outline block hide">ثبت‌نام کارمند با ایمیل واقعی</button><div id="authMsg" class="info hide"></div><details id="authHelpBox"><summary>راهنمای ورود</summary><p class="muted mini" id="authHelp">ورود با شماره به‌عنوان شناسه و رمز عبور است؛ پیامک و تأیید مالکیت شماره ندارد. حساب باید قبلاً توسط مدیر ساخته شده باشد؛ ثبت‌نام به‌تنهایی دسترسی نمی‌دهد.</p></details></div></section>
 <section id="pending" class="hide"><div class="card"><h2>حساب شما هنوز مجوز ندارد</h2><p>ورود موفق بود؛ اما این حساب هنوز به فهرست مجاز RV CONTROL متصل نشده است.</p><div class="info">برای فعال شدن پنل مالک یا حساب کارکنان، مدیر سامانه باید نقش را در پایگاه داده تأیید کند.</div><button id="pendingLogout" class="outline block">خروج</button></div></section>
 <section id="app" class="hide">
 <div class="card" style="padding:12px 16px"><div class="row"><div><b id="userName">کاربر</b><div id="roleText" class="muted"></div></div><button class="outline action" id="logout">خروج</button></div></div>
@@ -428,7 +428,7 @@ window.supabase={createClient:(base,key)=>{
 const PROJECT="https://wtwbemwyntvocdilaukk.supabase.co";
 const KEY="sb_publishable_7bhOR_5xd4ByIpOWM0jrWg_VMHNVUkH";
 const el=id=>document.getElementById(id);
-let db=null,role=null,employeePayrollRole=null,tab="dashboard",session=null,qrToken=null,qrTimer=null,requests=[],staff=[],loginMode="phone";
+let db=null,role=null,employeePayrollRole=null,tab="dashboard",session=null,qrToken=null,qrTimer=null,requests=[],staff=[],loginMode="email";
 const roles={owner:"مالک",executive:"مدیر ارشد",manager:"مدیر اجرایی",chef:"سرآشپز",stock:"انبار",procurement:"خرید",cashier:"صندوق",accountant:"حسابدار",auditor:"حسابرس",staff:"کارمند",kiosk:"دستگاه QR"};
 const statLabel={requested:"درخواست",stock_checked:"کنترل انبار",approved:"تأیید خرید",purchased:"خریداری شد",received:"تحویل انبار",accounted:"ثبت مالی",audited:"حسابرسی شد",rejected:"رد شد"};
 const stageNext={requested:"stock_checked",stock_checked:"approved",approved:"purchased",purchased:"received",received:"accounted",accounted:"audited"};
@@ -466,7 +466,7 @@ async function begin(){
   }catch(_){status.textContent="ارتباط با سرویس ساخت حساب برقرار نشد.";}
   finally{btn.disabled=false;el("rvKioskPassword").value="";}
  };
- el("phoneMode").onclick=()=>setLoginMode("phone");el("emailMode").onclick=()=>setLoginMode("email");
+ el("phoneMode").onclick=()=>setLoginMode("phone");el("emailMode").onclick=()=>setLoginMode("email");setLoginMode("email");
  el("logout").onclick=logout;el("pendingLogout").onclick=logout;
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>nav(b.dataset.tab));
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>nav(b.dataset.go));
@@ -478,8 +478,7 @@ async function begin(){
  window.RVCTRLModules?.attach?.();window.MallPayroll?.setup?.();window.MallPerformance?.setup?.();window.CombinedPayroll?.setup?.();window.HRControl?.setup?.();window.Rollout?.setup?.();window.RVPerformance?.setup?.();window.PrivateStaff?.setup?.();
  el("refreshPresence").onclick=loadPresence;
  el("my-payroll-refresh").onclick=loadMyPayroll;
- const r=await db.auth.getSession();session=r.data.session;
- if(session)await prepare();else show("auth");
+ try{const r=await db.auth.getSession();session=r.data.session;if(session)await prepare();else show("auth");}catch(e){show("auth");authMessage("ارتباط با سرور ورود برقرار نشد. اینترنت را بررسی و دوباره تلاش کنید.",true);}
  setInterval(async()=>{if(session&&role&&["owner","executive","manager","auditor"].includes(role)&&tab==="dashboard")await loadDashboard(false);},20000);
  setInterval(async()=>{if(session&&role&&tab==="kiosk"&&qrToken)await issueQR();},60000);
 }
@@ -777,7 +776,8 @@ async function issueQR(){
  if(!["owner","executive","manager","kiosk"].includes(role))return;
  try{
   const q=await rpc("rvctl_issue_qr");qrToken=q.token;
-  const url=location.origin+location.pathname+"#scan="+q.token;
+  const scanBase=location.hostname==="appassets.androidplatform.net"?"https://dokhtaran1-dot.github.io/rv-control/":location.origin+location.pathname;
+  const url=scanBase+"#scan="+q.token;
   el("qrBox").innerHTML="";
   if(window.QRCode){new window.QRCode(el("qrBox"),{text:url,width:212,height:212,colorDark:"#102b21",colorLight:"#ffffff",correctLevel:window.QRCode.CorrectLevel.M});}
   else el("qrBox").innerHTML='<span style="color:#17382b;font-size:12px;word-break:break-all">نمایش QR در این مرورگر ممکن نشد. لینک زمان‌دار: '+url.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';
