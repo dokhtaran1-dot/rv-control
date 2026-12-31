@@ -10,6 +10,41 @@
 <style>
 :root{color-scheme:dark;--bg:#071913;--panel:#102b21;--panel2:#143c2c;--gold:#d7b777;--white:#f7f3e9;--muted:#b5c7bd;--line:#355a44;--red:#ed8e86}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--white)}body{padding-bottom:35px}a{color:var(--gold)}button,input,select,textarea{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#17271d;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.outline{background:transparent;border:1px solid var(--line);color:var(--white)}.danger{color:var(--red)}input,select,textarea{width:100%;border-radius:11px;border:1px solid var(--line);background:#0c241a;color:var(--white);padding:13px;outline:none}label{font-size:13px;color:var(--muted);margin-bottom:5px;display:block}input:focus,textarea:focus{border-color:var(--gold)}h1,h2,h3,p{margin:0}h2{font-size:19px;margin-bottom:15px}h3{font-size:15px}p{line-height:1.9}.wrap{width:min(970px,100%);margin:0 auto;padding:16px}.head{background:linear-gradient(130deg,#153c2c,#0b2018);border-bottom:1px solid #3d5d48;padding:20px 16px}.brand{display:flex;align-items:center;gap:15px;justify-content:center}.mark{border:1px solid var(--gold);padding:12px;border-radius:13px;color:var(--gold);font-size:24px;font-family:Georgia,serif;font-weight:700}.eng{color:var(--gold);font-size:20px;font-weight:800;letter-spacing:2px}.tiny{font-size:10px;letter-spacing:.7px;color:var(--muted)}.subtitle{margin-top:12px;text-align:center;color:#d4dfd3;font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.muted{color:var(--muted);font-size:13px}.info{padding:11px 12px;border-radius:10px;background:#204430;color:#e4d6b3;font-size:13px;line-height:1.8;margin:12px 0}.err{color:#ffb2a7}.ok{color:#a7e8ba}.field{margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:16px;border:1px solid var(--line);border-radius:16px;background:#153a2a}.stat b{display:block;color:var(--gold);font-size:27px;margin-top:8px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:10px 0}.tabs button{font-size:11px;background:#17382b;color:#b9cebe;padding:10px 4px;min-height:44px}.tabs button.active{background:#2a5940;color:var(--gold)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #294837}.row:last-child{border-bottom:0}.tag{font-size:11px;border:1px solid #45624d;border-radius:20px;padding:5px 8px;color:#e6d09d;white-space:nowrap}.block{display:block;width:100%;margin:12px 0}.mini{font-size:12px}.qr-holder{display:flex;justify-content:center;align-items:center;background:#fff;border-radius:12px;padding:12px;min-height:240px;width:240px;max-width:100%;margin:12px auto}.qr-holder img,.qr-holder canvas{max-width:100%;height:auto}.hide{display:none!important}.foot{text-align:center;color:#a7bbae;font-size:10px;letter-spacing:1px;padding:18px}.action{padding:9px;font-size:12px}.input-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}@media(min-width:720px){.tabs{grid-template-columns:repeat(6,1fr)}.grid{grid-template-columns:repeat(4,1fr)}.wrap{padding:22px}.head{padding:25px}}@media(max-width:380px){.tabs button{font-size:10px}.eng{font-size:18px}}
+
+/* Mobile-first daily management. Existing authorization remains unchanged. */
+:root{--bg:#081a15;--panel:#102b23;--panel2:#153a2e;--gold:#d8b97b;--white:#f8f4ea;--muted:#b6c8bd;--line:#36594a}
+body{padding-bottom:env(safe-area-inset-bottom,20px)}
+.wrap{max-width:850px;padding:12px clamp(12px,3vw,22px)}
+.head{padding:16px 12px;background:#0c241c}
+.mark{padding:7px 11px;font-size:25px;border-radius:10px}
+.eng{font-size:17px;letter-spacing:2px}.tiny{font-size:10px}.subtitle{display:none}
+.card{border-radius:16px;padding:16px;overflow-wrap:anywhere}
+#app>.card:first-child{margin-top:0;padding:8px 14px!important}
+#app>.card:first-child .row{padding:5px 0}
+#app>.card:first-child b{font-size:15px}
+#roleText{font-size:11px}#logout{padding:9px 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 6px}
+.tabs button{font-size:13px;line-height:1.5;min-height:48px;padding:10px 6px;border:1px solid var(--line);background:#102920;color:var(--white);border-radius:12px;overflow-wrap:anywhere}
+.tabs button.active{background:var(--gold);color:#15261b;border-color:var(--gold)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#moreNav{margin:7px 0 14px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#0c241c}
+#moreNav summary{padding:12px 0;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
+#moreTabs{margin:0 0 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#moreNav[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.stat{min-width:0;padding:12px;border-radius:12px}
+.stat b{overflow-wrap:anywhere}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick-actions button{min-height:44px;font-size:12px}
+#financeHistory summary{cursor:pointer;padding:12px 0;color:var(--gold);font-weight:bold}
+#financeHistory[open] summary{margin-bottom:8px;border-bottom:1px solid var(--line)}
+.review-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.review-metrics .stat b{font-size:17px}
+#reviewDays .row{font-size:13px}
+#auth>.card{margin:16px auto!important}
+#authHelpBox{margin-top:12px;font-size:12px;color:var(--muted)}
+#authHelpBox summary{cursor:pointer}
+@media(max-width:400px){.tabs button{font-size:12px}.review-metrics{grid-template-columns:1fr 1fr}.review-metrics .stat:last-child{grid-column:1/-1}.wrap{padding:10px}.card{padding:13px}.quick-actions button{font-size:11px}}
+@media(min-width:650px){.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}#moreTabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script>
 /* Built-in lightweight Supabase REST/Auth adapter: no third-party JavaScript required for login. */
@@ -88,24 +123,24 @@ window.supabase={createClient:(base,key)=>{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" async></script>
 </head>
 <body>
-<header class="head"><div class="brand"><div class="mark">RV</div><div><div class="eng">RV CONTROL</div><div class="tiny">LE ROYAL VILLAGE CAFÉ · STAFF MANAGEMENT</div></div></div><div class="subtitle">سامانه خصوصی مدیریت و نظارت رویال ویلیج کافه</div></header>
+<header class="head"><div class="brand"><div class="mark">RV</div><div><div class="eng">RV CONTROL</div><div class="tiny">LE ROYAL VILLAGE CAFÉ · STAFF MANAGEMENT</div></div></div><div class="subtitle">مدیریت رویال ویلیج</div></header>
 <main class="wrap">
 <div id="loading" class="card muted">در حال اتصال امن به سامانه…</div>
-<section id="auth" class="hide"><div class="card" style="max-width:450px;margin:25px auto"><h2>ورود امن مدیریت RV و حقوق رویال مال</h2><p class="muted">ورود برای حساب‌های مجاز مدیریت و مشاهده فیش حقوقی اختصاصی کارکنان است.</p><div class="input-row" style="margin-top:12px"><button id="phoneMode" class="block">موبایل و رمز</button><button id="emailMode" class="outline block">ایمیل / ثبت‌نام کارمند</button></div><div id="phoneField" class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789 یا +994..." dir="ltr"></div><div id="emailField" class="field hide"><label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr"></div><div class="field"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" dir="ltr"></div><button id="loginBtn" class="block">ورود</button><button id="signupBtn" class="outline block hide">ثبت‌نام کارمند با ایمیل واقعی</button><div id="authMsg" class="info hide"></div><p class="muted mini" id="authHelp">ورود با شماره به‌عنوان شناسه و رمز عبور است؛ پیامک و تأیید مالکیت شماره ندارد. حساب باید قبلاً توسط مدیر ساخته شده باشد؛ ثبت‌نام به‌تنهایی دسترسی نمی‌دهد.</p></div></section>
+<section id="auth" class="hide"><div class="card" style="max-width:450px;margin:25px auto"><h2>ورود به رویال ویلیج</h2><div class="input-row" style="margin-top:12px"><button id="phoneMode" class="block">موبایل و رمز</button><button id="emailMode" class="outline block">ایمیل / ثبت‌نام کارمند</button></div><div id="phoneField" class="field"><label for="phone">شماره موبایل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789 یا +994..." dir="ltr"></div><div id="emailField" class="field hide"><label for="email">ایمیل</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" dir="ltr"></div><div class="field"><label for="pass">رمز عبور</label><input id="pass" type="password" autocomplete="current-password" placeholder="حداقل ۸ کاراکتر" dir="ltr"></div><button id="loginBtn" class="block">ورود</button><button id="signupBtn" class="outline block hide">ثبت‌نام کارمند با ایمیل واقعی</button><div id="authMsg" class="info hide"></div><details id="authHelpBox"><summary>راهنمای ورود</summary><p class="muted mini" id="authHelp">ورود با شماره به‌عنوان شناسه و رمز عبور است؛ پیامک و تأیید مالکیت شماره ندارد. حساب باید قبلاً توسط مدیر ساخته شده باشد؛ ثبت‌نام به‌تنهایی دسترسی نمی‌دهد.</p></details></div></section>
 <section id="pending" class="hide"><div class="card"><h2>حساب شما هنوز مجوز ندارد</h2><p>ورود موفق بود؛ اما این حساب هنوز به فهرست مجاز RV CONTROL متصل نشده است.</p><div class="info">برای فعال شدن پنل مالک یا حساب کارکنان، مدیر سامانه باید نقش را در پایگاه داده تأیید کند.</div><button id="pendingLogout" class="outline block">خروج</button></div></section>
 <section id="app" class="hide">
 <div class="card" style="padding:12px 16px"><div class="row"><div><b id="userName">کاربر</b><div id="roleText" class="muted"></div></div><button class="outline action" id="logout">خروج</button></div></div>
-<div class="tabs">
-<button data-tab="dashboard" id="nav-dashboard">مالک</button>
-<button data-tab="presence" id="nav-presence">تأیید حضور</button>
+<nav aria-label="منوی اصلی مدیریت"><div class="tabs" id="primaryTabs">
+<button data-tab="dashboard" id="nav-dashboard">امروز</button>
+<button data-tab="presence" id="nav-presence">حضور</button>
 <button data-tab="employee-profile" id="nav-employee-profile" class="hide">پروفایل من</button>
 <button data-tab="employee-duties" id="nav-employee-duties" class="hide">شرح وظایف من</button>
 <button data-tab="employee-supervisor" id="nav-employee-supervisor" class="hide">مدیر مستقیم من</button>
-<button data-tab="attendance" id="nav-attendance">حضور</button>
+<button data-tab="attendance" id="nav-attendance">ثبت ورود و خروج</button>
 <button data-tab="kiosk" id="nav-kiosk">QR شیفت</button>
-<button data-tab="requests" id="nav-requests">کالا</button>
+<button data-tab="requests" id="nav-requests">خرید و کالا</button>
 <button data-tab="people" id="nav-people">پرسنل</button>
-<button data-tab="payroll" id="nav-payroll">حقوق رستوران</button>
+<button data-tab="payroll" id="nav-payroll">حقوق</button>
 <button data-tab="mall-payroll" id="nav-mall-payroll" class="hide">حقوق رویال مال</button>
 <button data-tab="my-payroll" id="nav-my-payroll" class="hide">فیش حقوقی من</button>
 <button data-tab="combined-payroll" id="nav-combined-payroll" class="hide">حقوق کل RV + RM</button>
@@ -114,21 +149,15 @@ window.supabase={createClient:(base,key)=>{
 <button data-tab="setup" id="nav-setup" class="hide">راه‌اندازی کل مجموعه</button>
 <button data-tab="rv-performance" id="nav-rv-performance" class="hide">امتیازدهی RV</button>
 <button data-tab="my-rewards" id="nav-my-rewards" class="hide">پاداش‌ها و فیش شخصی</button>
-<button data-tab="private" id="nav-private" class="hide">چت مالک و شماره شبا</button>
+<button data-tab="private" id="nav-private" class="hide">پیام‌ها</button>
 <button data-tab="shifts" id="nav-shifts">شیفت‌ها</button>
-<button data-tab="finance" id="nav-finance">مالی روزانه</button>
+<button data-tab="finance" id="nav-finance">حساب ۳ روزه</button>
 <button data-tab="inventory" id="nav-inventory">انبار</button>
-<button data-tab="accounts" id="nav-accounts">حساب‌ها</button>
-</div>
+<button data-tab="accounts" id="nav-accounts">دسترسی‌ها</button>
+</div><details id="moreNav" class="hide"><summary id="moreSummary">امکانات بیشتر</summary><div class="tabs" id="moreTabs"></div></details></nav>
 <div id="flash" class="info hide"></div>
-<section id="view-dashboard" class="hide"><div class="card"><h2>داشبورد نظارت مالک</h2><div class="grid"><div class="stat"><span class="muted">پرسنل فعال</span><b id="c-active">—</b></div><div class="stat"><span class="muted">داخل شیفت</span><b id="c-shift">—</b></div><div class="stat"><span class="muted">درخواست باز</span><b id="c-requests">—</b></div><div class="stat"><span class="muted">حساب فعال‌شده</span><b id="c-accounts">—</b></div></div><p class="muted" style="margin-top:15px">بازخوانی خودکار هر ۲۰ ثانیه؛ ثبت‌ها با ساعت سرور انجام می‌شوند.</p></div><div class="card"><h2>آخرین ورود و خروج‌ها</h2><div id="events" class="muted">هنوز موردی ثبت نشده است.</div></div>
-<div class="card"><h2>ساختار اعلام‌شده مدیریت RV</h2>
-<div class="row"><b>مالک و ریاست کنسرسیوم</b><span>حامد قنبری درویش</span></div>
-<div class="row"><b>مدیرعامل</b><span>جهانگیر دلجو</span></div>
-<div class="row"><b>مدیر سالن</b><span>امیر ماهنور</span></div>
-<div class="row"><b>سرآشپز</b><span>داوود چرخت (Charhat)</span></div>
-<p class="muted mini">این فهرست، ساختار اعلام‌شده مدیریت است؛ سطح دسترسی واقعی هر حساب در «حساب‌ها» کنترل می‌شود.</p>
-</div></section>
+<section id="view-dashboard" class="hide"><div class="card"><h2>وضعیت امروز</h2><div class="grid"><div class="stat"><span class="muted">پرسنل فعال</span><b id="c-active">—</b></div><div class="stat"><span class="muted">داخل شیفت</span><b id="c-shift">—</b></div><div class="stat"><span class="muted">درخواست باز</span><b id="c-requests">—</b></div><div class="stat"><span class="muted">حساب فعال‌شده</span><b id="c-accounts">—</b></div></div><p class="muted" style="margin-top:15px">بازخوانی خودکار هر ۲۰ ثانیه؛ ثبت‌ها با ساعت سرور انجام می‌شوند.</p></div><div class="card"><h2>آخرین ورود و خروج‌ها</h2><div id="events" class="muted">هنوز موردی ثبت نشده است.</div></div>
+</section>
 <section id="view-presence" class="hide"><div class="card"><h2>کنترل و تأیید حضور کارکنان</h2><p class="muted">وضعیت کارکنان فقط از QR زمان‌دار همان شیفت و تأیید مدیر مجاز مشخص می‌شود. «ثبت نشده» به معنای غیبت قطعی نیست.</p><div id="presence-day" class="info">شیفت جاری</div><div class="grid"><div class="stat"><span class="muted">ورود ثبت‌شده</span><b id="presence-in">—</b></div><div class="stat"><span class="muted">خروج ثبت‌شده</span><b id="presence-out">—</b></div><div class="stat"><span class="muted">بدون اسکن امروز</span><b id="presence-none">—</b></div><div class="stat"><span class="muted">تأیید مدیریت</span><b id="presence-reviewed">—</b></div></div><button class="outline block" id="refreshPresence">به‌روزرسانی فهرست</button></div><div class="card"><h2>وضعیت نفر به نفر ـ شامل رانر، ویتر و کارکنان</h2><div id="presence-list" class="muted">فهرست در حال بارگذاری است.</div></div></section>
 <section id="view-employee-profile" class="hide"><div class="card"><h2>پروفایل شخصی من</h2><div id="employee-profile-content" class="muted"></div></div></section>
 <section id="view-employee-duties" class="hide"><div class="card"><h2>شرح وظایف من</h2><div id="employee-duties-content" style="white-space:pre-wrap;line-height:2"></div></div></section>
@@ -136,7 +165,7 @@ window.supabase={createClient:(base,key)=>{
 <section id="view-attendance" class="hide"><div class="card"><h2>حضور و غیاب QR</h2><p class="muted">با دوربین گوشی، QR زمان‌دار نصب‌شده در محل را اسکن کنید. کد فقط ۷۵ ثانیه اعتبار دارد.</p><div id="scanNotice" class="info">ابتدا با گوشی خود وارد حساب شوید و سپس QR دستگاه محل کار را اسکن کنید.</div><button id="scanButton" class="block" disabled>ثبت ورود یا خروج از QR</button><p id="scanResult" class="muted"></p></div></section>
 <section id="view-kiosk" class="hide"><div class="card"><h2>QR زمان‌دار حضور و غیاب</h2><p class="muted">این صفحه باید روی تبلت یا گوشی ثابتِ محل کار باز باشد. کارکنان با گوشی شخصی و حساب اختصاصی، QR را اسکن می‌کنند.</p><button id="newQR" class="block">ساخت کد جدید</button><div id="qrBox" class="qr-holder"><span style="color:#17382b">برای شروع دکمه بالا را بزنید</span></div><div id="qrExpiry" class="info"></div><p class="muted mini">QR ثابت یا عکس قدیمی پذیرفته نمی‌شود. این روش نیاز به ثبت GPS یا تصویر چهره ندارد.</p></div></section>
 <section id="view-requests" class="hide"><div class="card"><h2>درخواست کالا</h2><div class="field"><label>نام کالا</label><input id="item" maxlength="160" placeholder="مثلاً فیله مرغ"></div><div class="input-row"><div class="field"><label>مقدار</label><input id="qty" type="number" step="0.01" min="0.01" placeholder="۱۲"></div><div class="field"><label>واحد</label><select id="unit"><option>کیلوگرم</option><option>عدد</option><option>بسته</option><option>لیتر</option><option>کارتن</option></select></div></div><div class="field"><label>بخش</label><select id="department"><option>آشپزخانه</option><option>بار</option><option>VIP</option><option>سالن</option><option>خدمات</option></select></div><div class="field"><label>توضیحات</label><textarea id="note" rows="2" maxlength="600" placeholder="مشخصات و ضرورت کالا"></textarea></div><button id="makeRequest" class="block">ارسال درخواست</button></div><div class="card"><h2>گردش درخواست‌ها</h2><p class="muted mini">درخواست ← کنترل انبار ← تأیید مدیر ← خرید ← تحویل ← ثبت مالی ← حسابرسی</p><div id="requestList" style="margin-top:12px"></div></div></section>
-<section id="view-people" class="hide"><div class="card"><h2>پرسنل رویال ویلیج</h2><input id="staffSearch" placeholder="جست‌وجوی نام یا سمت"><div class="field"><label>وضعیت نمایش</label><select id="staffStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option><option value="all">همه</option></select></div><div id="staffList" style="margin-top:12px"></div></div></section>
+<section id="view-people" class="hide"><div class="card"><h2>پرسنل رویال ویلیج</h2><div class="quick-actions" style="margin:0 0 12px"><button type="button" class="outline hide" data-go="hr">مدیریت پرونده و وظایف</button><button type="button" class="outline hide" data-go="shifts">برنامه شیفت</button></div><input id="staffSearch" placeholder="جست‌وجوی نام یا سمت"><div class="field"><label>وضعیت نمایش</label><select id="staffStatus"><option value="active">فعال</option><option value="inactive">غیرفعال</option><option value="all">همه</option></select></div><div id="staffList" style="margin-top:12px"></div></div></section>
 <section id="view-payroll" class="hide">
   <div class="card"><h2>حقوق ماهانه رستوران</h2>
    <p class="muted">نمایش محرمانه ویژه مالک و واحدهای مالی مجاز. حقوق‌های تعیین‌نشده در محاسبه جمع لحاظ نشده‌اند.</p>
@@ -159,9 +188,30 @@ window.supabase={createClient:(base,key)=>{
 <div class="field"><label>توضیح</label><textarea id="shiftNote" maxlength="500" rows="2"></textarea></div><button id="saveShift" class="block">ثبت شیفت</button></div>
 <div class="card"><div class="row"><h2 style="margin:0">برنامه ۱۴ روز آینده</h2><button id="refreshShifts" class="outline action">تازه‌سازی</button></div><p id="shiftMsg" class="muted"></p><div id="shiftList"></div></div></section>
 <section id="view-finance" class="hide">
-<div class="card"><h2>نظارت روزانه فروش و هزینه‌ها</h2><p class="muted mini">فقط ارقام واقعیِ ثبت‌شده نمایش داده می‌شوند؛ اختلاف فروش و هزینه، سود خالص نیست.</p>
+<div class="card" id="threeDayReview">
+ <div class="row"><h2 style="margin:0">بررسی سه‌روزه</h2><button id="refreshReview" class="outline action" type="button">به‌روزرسانی</button></div>
+ <p id="reviewPeriod" class="muted">سه روز اخیر</p>
+ <div class="review-metrics">
+  <div class="stat"><span class="muted">فروش ثبت‌شده</span><b id="reviewSales">—</b></div>
+  <div class="stat"><span class="muted">هزینه ثبت‌شده</span><b id="reviewCosts">—</b></div>
+  <div class="stat"><span class="muted">اختلاف ثبت‌شده</span><b id="reviewNet">—</b></div>
+ </div>
+ <p id="reviewStatus" class="muted mini" role="status">در انتظار اطلاعات</p>
+ <div id="reviewDays"></div>
+ <h3 style="margin-top:18px">سایر موارد بررسی</h3>
+ <div class="quick-actions">
+  <button type="button" class="outline hide" data-go="requests">خرید و فاکتورها</button>
+  <button type="button" class="outline hide" data-go="inventory">موجودی انبار</button>
+  <button type="button" class="outline hide" data-go="payroll">حقوق و تعدیلات</button>
+  <button type="button" class="outline hide" data-go="presence">حضور و عملکرد روزانه</button>
+  <button type="button" class="outline hide" data-go="rv-performance">ارزیابی عملکرد</button>
+ </div>
+ <p class="muted mini" style="margin-top:12px">مانده بانک، بدهی‌ها و مغایرت صندوق باید با مستندات واقعی حسابداری تطبیق داده شوند؛ این ارقام سود خالص یا تأیید حسابرسی نیستند.</p>
+</div>
+<details class="card" id="financeHistory"><summary>گزارش ۱۴ روزه و سوابق مالی</summary>
+<div><h2>نظارت روزانه فروش و هزینه‌ها</h2><p class="muted mini">فقط ارقام واقعیِ ثبت‌شده نمایش داده می‌شوند؛ اختلاف فروش و هزینه، سود خالص نیست.</p>
 <div class="grid"><div class="stat"><span class="muted">فروش ۱۴ روز</span><b id="financeTotal" style="font-size:17px">—</b></div><div class="stat"><span class="muted">هزینه ثبت‌شده</span><b id="financeCosts" style="font-size:17px">—</b></div><div class="stat"><span class="muted">اختلاف</span><b id="financeDifference" style="font-size:17px">—</b></div></div><p id="financeMsg" class="muted"></p>
-<button id="refreshFinance" class="outline block">دریافت آخرین گزارش</button><div id="financeList"></div></div>
+<button id="refreshFinance" class="outline block">دریافت آخرین گزارش</button><div id="financeList"></div></div></details>
 <div id="financeEntry">
 <div class="card"><h2>ثبت فروش روزانه ـ تومان</h2><div class="field"><label>تاریخ</label><input id="salesDay" type="date"></div><div class="grid">
 <div class="field"><label>نقدی</label><input id="salesCash" type="number" min="0" step="1" value="0"></div>
@@ -419,6 +469,10 @@ async function begin(){
  el("phoneMode").onclick=()=>setLoginMode("phone");el("emailMode").onclick=()=>setLoginMode("email");
  el("logout").onclick=logout;el("pendingLogout").onclick=logout;
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>nav(b.dataset.tab));
+ document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>nav(b.dataset.go));
+ el("refreshReview").onclick=loadThreeDayReview;
+ const totalsObserver=new MutationObserver(()=>{if(tab==="finance"&&session&&canReviewFinance())loadThreeDayReview();});
+ totalsObserver.observe(el("financeTotal"),{childList:true,characterData:true,subtree:true});
  el("newQR").onclick=issueQR;el("scanButton").onclick=scanQR;el("makeRequest").onclick=createRequest;
  el("staffSearch").oninput=renderStaff;el("staffStatus").onchange=renderStaff;
  window.RVCTRLModules?.attach?.();window.MallPayroll?.setup?.();window.MallPerformance?.setup?.();window.CombinedPayroll?.setup?.();window.HRControl?.setup?.();window.Rollout?.setup?.();window.RVPerformance?.setup?.();window.PrivateStaff?.setup?.();
@@ -557,13 +611,60 @@ async function prepare(){
   else nav(["owner","executive","manager","auditor"].includes(role)?"dashboard":role==="kiosk"?"kiosk":"attendance");
  }catch(e){show("pending");}
 }
-async function logout(){["employee-profile-content","employee-duties-content","employee-supervisor-content"].forEach(id=>el(id).textContent="");el("rvKioskPassword").value="";el("rvKioskPhone").value="";el("rvKioskProvisionStatus").textContent="";el("rvKioskProvisionCard").classList.add("hide");await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
+async function logout(){reviewRequest++;["reviewSales","reviewCosts","reviewNet"].forEach(id=>el(id).textContent="—");el("reviewPeriod").textContent="سه روز اخیر";el("reviewStatus").textContent="در انتظار اطلاعات";el("reviewDays").textContent="";el("refreshReview").disabled=false;["employee-profile-content","employee-duties-content","employee-supervisor-content"].forEach(id=>el(id).textContent="");el("rvKioskPassword").value="";el("rvKioskPhone").value="";el("rvKioskProvisionStatus").textContent="";el("rvKioskProvisionCard").classList.add("hide");await db.auth.signOut();session=null;role=null;employeePayrollRole=null;qrToken=null;window.MallPayroll?.reset?.();window.MallPerformance?.reset?.();window.CombinedPayroll?.reset?.();window.HRControl?.reset?.();window.Rollout?.reset?.();window.RVPerformance?.reset?.();window.PrivateStaff?.reset?.();el("nav-my-payroll").classList.add("hide");show("auth");}
+const allNavOrder=["dashboard","people","presence","finance","payroll","private","shifts","attendance","kiosk","requests","inventory","hr","rv-performance","accounts","employee-profile","employee-duties","employee-supervisor","my-rewards","my-payroll","mall-payroll","combined-payroll","performance","setup"];
+function syncSimpleNav(next){
+ const primary=el("primaryTabs"),more=el("moreTabs"),menu=el("moreNav");
+ const order=role==="staff"?["employee-profile","attendance","employee-duties","employee-supervisor"]:role==="kiosk"?["kiosk"]:!role?["my-payroll","mall-payroll","private","my-rewards","performance","hr","rv-performance"]:allNavOrder;
+ const buttons=Array.from(document.querySelectorAll("[data-tab]"));
+ const visible=buttons.filter(b=>!b.classList.contains("hide"));
+ const ranked=[...order.map(t=>visible.find(b=>b.dataset.tab===t)).filter(Boolean),...visible.filter(b=>!order.includes(b.dataset.tab))];
+ const first=ranked.slice(0,6);
+ primary.replaceChildren(...first,...buttons.filter(b=>b.classList.contains("hide")));
+ more.replaceChildren(...ranked.slice(6));
+ menu.classList.toggle("hide",ranked.length<=6);
+ if(ranked.slice(6).some(b=>b.dataset.tab===next)){
+  menu.open=true;
+  el("moreSummary").textContent="امکانات بیشتر · "+el("nav-"+next).textContent;
+ }else{menu.open=false;el("moreSummary").textContent="امکانات بیشتر";}
+ buttons.forEach(b=>{if(b.dataset.tab===next)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+ document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("hide",!visible.some(v=>v.dataset.tab===b.dataset.go)));
+}
+const canReviewFinance=()=>["owner","executive","manager","accountant","auditor"].includes(role);
+let reviewRequest=0;
+async function loadThreeDayReview(){
+ if(!canReviewFinance()||!session)return;
+ const request=++reviewRequest;
+ const ids=["reviewSales","reviewCosts","reviewNet"];
+ ids.forEach(id=>el(id).textContent="—");
+ el("reviewDays").textContent="";
+ el("reviewStatus").textContent="در حال دریافت گزارش...";
+ el("refreshReview").disabled=true;
+ try{
+  const data=await rpc("rvctl_report_summary",{p_days:3});
+  if(request!==reviewRequest||!session||!canReviewFinance())return;
+  if(!Array.isArray(data?.days))throw Error("ساختار گزارش معتبر نیست.");
+  const days=data.days.slice().sort((a,b)=>String(a.business_day).localeCompare(String(b.business_day))).slice(-3);
+  const money=n=>Number(n).toLocaleString("fa-IR")+" تومان";
+  const entered=days.filter(d=>d.entered===true||d.entered===1);
+  const costRows=days.filter(d=>d.entered===true||d.entered===1||Number(d.costs)>0);
+  if(entered.length)el("reviewSales").textContent=money(days.reduce((n,d)=>n+Number(d.total_sales||0),0));
+  if(costRows.length)el("reviewCosts").textContent=money(days.reduce((n,d)=>n+Number(d.costs||0),0));
+  if(entered.length)el("reviewNet").textContent=money(days.reduce((n,d)=>n+Number(d.total_sales||0)-Number(d.costs||0),0));
+  el("reviewPeriod").textContent=days.length?"دوره: "+days[0].business_day+" تا "+days[days.length-1].business_day:"سه روز اخیر";
+  el("reviewStatus").textContent=entered.length.toLocaleString("fa-IR")+" از ۳ روز دارای ثبت فروش است. "+(entered.length<3?"گزارش هنوز کامل نیست.":"هزینه‌های ثبت‌نشده در جمع نیستند.");
+  el("reviewDays").innerHTML=days.map(d=>'<div class="row"><b>'+safe(d.business_day)+'</b><div class="mini">'+((d.entered===true||d.entered===1)?"فروش: "+safe(money(d.total_sales||0)):"فروش ثبت نشده")+'<br>هزینه ثبت‌شده: '+safe(money(d.costs||0))+'</div></div>').join("")||'<p class="muted">اطلاعاتی برای این دوره ثبت نشده.</p>';
+ }catch(e){if(request===reviewRequest&&session)el("reviewStatus").textContent="گزارش قابل دریافت نیست؛ دوباره تلاش کنید.";}
+ finally{if(request===reviewRequest)el("refreshReview").disabled=false;}
+}
 function nav(next){
+ if(!el("nav-"+next)||el("nav-"+next).classList.contains("hide"))return;
  if(role==="staff"){
   if(!employeeTabs.includes(next))return;
   tab=next;el("flash").classList.add("hide");
   document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("hide",!employeeTabs.includes(b.dataset.tab));b.classList.toggle("active",b.dataset.tab===next);});
   document.querySelectorAll("#app section[id^=\"view-\"]").forEach(v=>v.classList.toggle("hide",v.id!=="view-"+next));
+  syncSimpleNav(next);
   return;
  }
  if(next.startsWith("employee-"))return;
@@ -579,7 +680,9 @@ function nav(next){
  tab=next;el("flash").classList.add("hide");
  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===next));
  ["dashboard","presence","attendance","kiosk","requests","people","payroll","mall-payroll","my-payroll","combined-payroll","performance","hr","setup","rv-performance","my-rewards","private","shifts","finance","inventory","accounts"].forEach(t=>el("view-"+t).classList.toggle("hide",t!==next));
+ syncSimpleNav(next);
  if(next==="dashboard")loadDashboard(true);
+ if(next==="finance")loadThreeDayReview();
  if(next==="presence")loadPresence();
  if(next==="requests")loadRequests();
  if(next==="people")loadStaff();
